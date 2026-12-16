@@ -96,3 +96,16 @@ sequenceDiagram
     end
     Main-->>User: Display goodbye message
 ```
+
+## Node.js application
+
+The consolidated Node.js implementation is in `src/accounting/index.js`. It
+preserves the menu and balance flow above, stores currency as integer cents,
+and keeps the balance in memory for the lifetime of the process. The COBOL
+balance field supports up to `999999.99`; credits that would exceed this
+representable range are rejected without changing the balance.
+
+From `src/accounting/`, run `npm install` to install prerequisites (the
+application uses Node.js built-ins and has no external dependencies), then
+`npm start` to launch it or `npm test` to run its tests. In VS Code, use the
+**Run Accounting Application** launch configuration.
